@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join the Waitlist — AI-Powered Marketer by H²AI</title>
+  <meta name="description" content="Be first in line for the AI-Powered Marketer live cohort course. Join the waitlist and get early access before the next cohort opens." />
+  <meta property="og:title" content="Join the Waitlist — AI-Powered Marketer by H²AI" />
+  <meta property="og:description" content="The live cohort course that turns marketers into AI-powered strategists. Get early access." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:           #0C0C12;
+      --bg2:          #0F0F18;
+      --card:         #13131F;
+      --card-hover:   #1A1A2A;
+      --border:       rgba(255,255,255,0.07);
+      --border-strong:rgba(255,255,255,0.12);
+      --blue:         #4B6BFB;
+      --blue-dim:     rgba(75,107,251,0.15);
+      --gold:         #E8940E;
+      --gold-dim:     rgba(232,148,14,0.12);
+      --green:        #22C55E;
+      --text:         #FFFFFF;
+      --text2:        #C8C8D8;
+      --muted:        #6E6E88;
+      --radius:       2px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      background: rgba(12,12,18,0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-img {
+      height: 28px;
+      width: auto;
+      filter: brightness(0) invert(1);
+      opacity: 0.92;
+    }
+    .nav-logo-text {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-left: 1px solid var(--border-strong);
+      padding-left: 10px;
+      line-height: 1.3;
+    }
+
+    .nav-right {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .nav-right a { color: var(--blue); }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 64px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 64px;
+      align-items: center;
+      padding: 80px 0 60px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+    .pill-gold  { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(232,148,14,0.25); }
+    .pill-blue  { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(75,107,251,0.25); }
+    .pill-green { background: rgba(34,197,94,0.1); color: var(--green); border: 1px solid rgba(34,197,94,0.25); }
+
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    .accent { color: var(--blue); }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text2);
+      line-height: 1.7;
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+    }
+    .hero-stat-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .hero-stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* ── WAITLIST CARD ── */
+    .waitlist-card {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      border-top: 3px solid var(--blue);
+      padding: 36px 32px;
+    }
+
+    .waitlist-card-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+    .waitlist-card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+    }
+    .waitlist-card-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text2);
+      margin-bottom: 6px;
+      letter-spacing: 0.01em;
+    }
+
+    .form-input {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      padding: 10px 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus { border-color: var(--blue); }
+    .form-input option { background: #1A1A2A; color: var(--text); }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 13px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: opacity 0.2s;
+    }
+    .btn-submit:hover { opacity: 0.88; }
+    .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .form-error {
+      font-size: 0.8rem;
+      color: #f87171;
+      margin-top: 10px;
+      display: none;
+    }
+    .form-error.visible { display: block; }
+
+    .waitlist-privacy {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    /* ── SUCCESS ── */
+    .success-state {
+      display: none;
+      text-align: center;
+      padding: 16px 0;
+    }
+    .success-state.visible { display: block; }
+    .success-icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+    .success-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .success-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── WHAT YOU GET STRIP ── */
+    .strip {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 0;
+    }
+    .strip-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .strip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .strip-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--blue);
+      padding: 20px 22px;
+      border-radius: var(--radius);
+    }
+    .strip-item-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .strip-item-body {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .footer-right { font-size: 0.82rem; color: var(--muted); }
+    .footer-right a { color: var(--blue); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 60px 0 40px;
+      }
+      .form-row { grid-template-columns: 1fr; }
+      .strip-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="https://humantothepowerofai.com" target="_blank" rel="noopener" class="nav-logo">
+      <img src="logo.png" alt="H²AI" class="nav-logo-img"
+        onerror="this.outerHTML='<span style=\'font-weight:800;color:#fff;font-size:1.1rem;\'>H²AI</span>'" />
+      <span class="nav-logo-text">AI-Powered<br>Marketer</span>
+    </a>
+    <div class="nav-right">
+      Already enrolled? <a href="https://academy.humantothepowerofai.com">Go to course →</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+
+        <!-- LEFT: Copy -->
+        <div class="hero-left">
+          <div class="hero-tags">
+            <span class="pill pill-gold">⚡ Next Cohort Opening Soon</span>
+            <span class="pill pill-blue">🇮🇳 Built for India</span>
+            <span class="pill pill-green">✦ Live Cohort Course</span>
+          </div>
+          <h1 class="hero-title">
+            The AI-Powered<br />
+            Marketer <span class="accent">Waitlist</span>
+          </h1>
+          <p class="hero-sub">
+            The live cohort course that teaches you not just what AI tools exist — but how to use them to think, strategise, and execute like a senior marketer.<br /><br />
+            The current cohort is live. Join the waitlist and be first when the next one opens.
+          </p>
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat-num">350+</div>
+              <div class="hero-stat-label">Students trained</div>
+            </div>
+            <div>
+              <div class="hero-stat-num">6+</div>
+              <div class="hero-stat-label">Years mentoring</div>
+            </div>
+            <div>
+              <div class="hero-stat-num">6</div>
+              <div class="hero-stat-label">Live modules</div>
+            </div>
+            <div>
+              <div class="hero-stat-num">Live</div>
+              <div class="hero-stat-label">Cohort sessions</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Waitlist Form -->
+        <div class="waitlist-card">
+          <div id="form-view">
+            <div class="waitlist-card-label">Reserve your spot</div>
+            <div class="waitlist-card-title">Join the Waitlist</div>
+            <div class="waitlist-card-sub">We'll notify you the moment the next cohort opens — with early bird access.</div>
+
+            <form id="waitlist-form" onsubmit="submitWaitlist(event)" novalidate>
+              <div class="form-group">
+                <label class="form-label">Full Name *</label>
+                <input class="form-input" type="text" id="f-name" placeholder="Your full name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address *</label>
+                <input class="form-input" type="email" id="f-email" placeholder="you@example.com" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">WhatsApp Number *</label>
+                <input class="form-input" type="tel" id="f-whatsapp"
+                  placeholder="+91XXXXXXXXXX" required
+                  oninput="formatPhone(this)" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Occupation *</label>
+                  <select class="form-input" id="f-occupation" required>
+                    <option value="">Select</option>
+                    <option>Student</option>
+                    <option>Professional</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Years of Experience *</label>
+                  <select class="form-input" id="f-experience" required>
+                    <option value="">Select</option>
+                    <option>Less than 1 year</option>
+                    <option>1–2 years</option>
+                    <option>3–5 years</option>
+                    <option>5+ years</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-error" id="form-error"></div>
+              <button class="btn-submit" type="submit" id="submit-btn">Join the Waitlist →</button>
+            </form>
+            <p class="waitlist-privacy">No spam. You'll only hear from us when the cohort opens.</p>
+          </div>
+
+          <!-- Success state -->
+          <div class="success-state" id="success-view">
+            <div class="success-icon">✅</div>
+            <div class="success-title">You're on the list!</div>
+            <p class="success-sub">
+              We'll reach out on WhatsApp and email as soon as the next cohort opens — with early bird pricing before it goes public.<br /><br />
+              Questions? WhatsApp us directly at <a href="https://wa.me/919833585378" style="color:var(--blue)">+91 98335 85378</a>.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT YOU'RE WAITING FOR -->
+  <section class="strip">
+    <div class="container">
+      <div class="strip-label">What you get when the cohort opens</div>
+      <div class="strip-grid">
+        <div class="strip-item">
+          <div class="strip-item-title">6 Live Modules</div>
+          <div class="strip-item-body">Not recorded. Not self-paced. Live sessions with Mohammad H. Rahman and real-time Q&amp;A after every module.</div>
+        </div>
+        <div class="strip-item">
+          <div class="strip-item-title">Practical AI Playbook</div>
+          <div class="strip-item-body">30 reusable AI prompts, a 90-day learning roadmap, and a GTM brief template — tools you use on the job from day one.</div>
+        </div>
+        <div class="strip-item">
+          <div class="strip-item-title">Early Bird Access</div>
+          <div class="strip-item-body">Waitlist members get notified first and locked in at the lowest price before the cohort opens to the public.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <a href="https://humantothepowerofai.com" target="_blank" rel="noopener">
+            <img src="logo.png" alt="H²AI"
+              style="height:34px;width:auto;filter:brightness(0) invert(1);opacity:0.7;"
+              onerror="this.outerHTML='<span style=\'font-weight:700;color:#fff;font-size:0.9rem;\'>H²AI</span>'" />
+          </a>
+          <span>© 2026 Human to the Power of AI</span>
+        </div>
+        <div class="footer-right">
+          Questions? <a href="mailto:contact@humantothepowerofai.com">contact@humantothepowerofai.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SUPABASE_URL  = 'https://xlfblvgtsqykyrnduyvn.supabase.co';
+    const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhsZmJsdmd0c3F5a3lybmR1eXZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ1NDY3MTgsImV4cCI6MjA5MDEyMjcxOH0.GfxMZ0tmMG1LL_A141ATBhmMVQdPl4EJvCmh7g-21mo';
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+
+    function formatPhone(el) {
+      let v = el.value.replace(/\s/g, '');
+      if (v && !v.startsWith('+')) v = '+91' + v.replace(/^\+?91?/, '');
+      el.value = v;
+    }
+
+    async function submitWaitlist(e) {
+      e.preventDefault();
+      const btn     = document.getElementById('submit-btn');
+      const errEl   = document.getElementById('form-error');
+      errEl.classList.remove('visible');
+
+      const name       = document.getElementById('f-name').value.trim();
+      const email      = document.getElementById('f-email').value.trim();
+      const whatsapp   = document.getElementById('f-whatsapp').value.trim();
+      const occupation = document.getElementById('f-occupation').value;
+      const experience = document.getElementById('f-experience').value;
+
+      if (!name || !email || !whatsapp || !occupation || !experience) {
+        errEl.textContent = 'Please fill in all fields.';
+        errEl.classList.add('visible');
+        return;
+      }
+      if (!/^\+91\d{10}$/.test(whatsapp)) {
+        errEl.textContent = 'WhatsApp number must be in +91XXXXXXXXXX format (no spaces).';
+        errEl.classList.add('visible');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Saving your spot…';
+
+      const { error } = await sb.from('waitlist').insert([{
+        id:              crypto.randomUUID(),
+        full_name:       name,
+        email,
+        whatsapp,
+        occupation,
+        years_experience: experience,
+      }]);
+
+      if (error) {
+        console.error(error);
+        errEl.textContent = 'Something went wrong. Please try again or WhatsApp us directly.';
+        errEl.classList.add('visible');
+        btn.disabled = false;
+        btn.textContent = 'Join the Waitlist →';
+        return;
+      }
+
+      document.getElementById('form-view').style.display = 'none';
+      document.getElementById('success-view').classList.add('visible');
+    }
+  </script>
+</body>
+</html>
