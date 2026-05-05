@@ -17,21 +17,22 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:           #0C0C12;
-      --bg2:          #0F0F18;
-      --card:         #13131F;
-      --card-hover:   #1A1A2A;
-      --border:       rgba(255,255,255,0.07);
-      --border-strong:rgba(255,255,255,0.12);
-      --blue:         #4B6BFB;
-      --blue-dim:     rgba(75,107,251,0.15);
-      --gold:         #E8940E;
-      --gold-dim:     rgba(232,148,14,0.12);
-      --green:        #22C55E;
-      --text:         #FFFFFF;
-      --text2:        #C8C8D8;
-      --muted:        #6E6E88;
-      --radius:       2px;
+      --bg:            #0C0C12;
+      --bg2:           #0F0F18;
+      --card:          #13131F;
+      --card-hover:    #1A1A2A;
+      --border:        rgba(255,255,255,0.07);
+      --border-strong: rgba(255,255,255,0.12);
+      --blue:          #4B6BFB;
+      --blue-dim:      rgba(75,107,251,0.15);
+      --gold:          #E8940E;
+      --gold-dim:      rgba(232,148,14,0.12);
+      --green:         #22C55E;
+      --red:           #EF4444;
+      --text:          #FFFFFF;
+      --text2:         #C8C8D8;
+      --muted:         #6E6E88;
+      --radius:        2px;
     }
 
     html { scroll-behavior: smooth; }
@@ -51,7 +52,7 @@
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
-      z-index: 200;
+      z-index: 300;
       background: rgba(12,12,18,0.92);
       backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
@@ -84,30 +85,68 @@
       padding-left: 10px;
       line-height: 1.3;
     }
-
-    .nav-right {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
+    .nav-right { font-size: 0.82rem; color: var(--muted); }
     .nav-right a { color: var(--blue); }
 
     /* ── LAYOUT ── */
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── PAGE BODY: two-column sticky layout ── */
+    .page-body {
+      padding-top: 64px;
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 0;
+      align-items: start;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    .content-col {
+      padding-right: 56px;
+      padding-bottom: 80px;
+    }
+
+    .form-col {
+      position: sticky;
+      top: 80px;
+      padding-top: 48px;
+      padding-bottom: 48px;
+      align-self: start;
+    }
+
+    /* ── PILLS ── */
+    .pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+    .pill-gold  { background: var(--gold-dim);               color: var(--gold);  border: 1px solid rgba(232,148,14,0.25); }
+    .pill-blue  { background: var(--blue-dim);               color: var(--blue);  border: 1px solid rgba(75,107,251,0.25); }
+    .pill-green { background: rgba(34,197,94,0.1);           color: var(--green); border: 1px solid rgba(34,197,94,0.25); }
+    .pill-muted { background: rgba(255,255,255,0.05);        color: var(--muted); border: 1px solid var(--border-strong); }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
 
     /* ── HERO ── */
     .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding-top: 64px;
-    }
-
-    .hero-inner {
-      display: grid;
-      grid-template-columns: 1fr 420px;
-      gap: 64px;
-      align-items: center;
-      padding: 80px 0 60px;
+      padding: 56px 0 64px;
+      border-bottom: 1px solid var(--border);
     }
 
     .hero-tags {
@@ -117,22 +156,10 @@
       margin-bottom: 24px;
     }
 
-    .pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 4px 12px;
-      border-radius: 100px;
-    }
-    .pill-gold  { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(232,148,14,0.25); }
-    .pill-blue  { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(75,107,251,0.25); }
-    .pill-green { background: rgba(34,197,94,0.1); color: var(--green); border: 1px solid rgba(34,197,94,0.25); }
-
     .hero-title {
-      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-size: clamp(2rem, 3.5vw, 3rem);
       font-weight: 800;
-      line-height: 1.12;
+      line-height: 1.1;
       letter-spacing: -0.03em;
       margin-bottom: 20px;
     }
@@ -141,9 +168,9 @@
     .hero-sub {
       font-size: 1.05rem;
       color: var(--text2);
-      line-height: 1.7;
-      margin-bottom: 32px;
-      max-width: 520px;
+      line-height: 1.75;
+      margin-bottom: 36px;
+      max-width: 560px;
     }
 
     .hero-stats {
@@ -153,26 +180,338 @@
       border-top: 1px solid var(--border);
       padding-top: 28px;
     }
-    .hero-stat-num {
-      font-size: 1.5rem;
+    .hero-stat-num   { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+    .hero-stat-label { font-size: 0.75rem; color: var(--muted); font-weight: 500; margin-top: 2px; }
+
+    /* ── SECTION SPACING ── */
+    .section { padding: 60px 0; border-bottom: 1px solid var(--border); }
+    .section:last-of-type { border-bottom: none; }
+    .section h2 {
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
       font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 12px;
     }
-    .hero-stat-label {
-      font-size: 0.75rem;
-      color: var(--muted);
-      font-weight: 500;
-      margin-top: 2px;
+    .section-intro {
+      font-size: 0.95rem;
+      color: var(--text2);
+      line-height: 1.75;
+      margin-bottom: 36px;
+      max-width: 560px;
     }
 
-    /* ── WAITLIST CARD ── */
+    /* ── CURRICULUM ── */
+    .module-list { display: flex; flex-direction: column; gap: 16px; }
+
+    .module-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--blue);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .module-card.bonus {
+      border-left-color: var(--gold);
+      background: rgba(232,148,14,0.04);
+    }
+
+    .module-num {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      text-transform: uppercase;
+      padding-top: 3px;
+    }
+    .module-card.bonus .module-num { color: var(--gold); }
+
+    .module-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .module-body {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+    .module-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* ── WHO IT'S FOR ── */
+    .for-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 8px;
+    }
+
+    .for-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .for-card-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .for-card.yes .for-card-title { color: var(--green); }
+    .for-card.no  .for-card-title { color: var(--red); }
+
+    .for-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      color: var(--text2);
+      line-height: 1.55;
+    }
+    .for-item:last-child { margin-bottom: 0; }
+    .for-arrow { flex-shrink: 0; font-weight: 700; margin-top: 1px; }
+    .for-card.yes .for-arrow { color: var(--green); }
+    .for-card.no  .for-arrow { color: var(--red); }
+
+    /* ── INSTRUCTOR ── */
+    .instructor-inner {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .instructor-photo {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      object-position: center 15%;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      display: block;
+    }
+
+    .instructor-name {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .instructor-role {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .instructor-bio {
+      font-size: 0.9rem;
+      color: var(--text2);
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    .instructor-stats {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+
+    /* ── PRICING ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .pricing-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .pricing-card.featured {
+      border-color: var(--blue);
+      background: linear-gradient(160deg, rgba(75,107,251,0.08) 0%, var(--card) 60%);
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: -10px;
+      left: 16px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--blue);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    .pricing-tier-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .pricing-price {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .pricing-price small { font-size: 1.1rem; font-weight: 600; }
+    .pricing-strike {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-bottom: 10px;
+    }
+    .pricing-desc {
+      font-size: 0.82rem;
+      color: var(--text2);
+      line-height: 1.6;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+    .pricing-features li {
+      font-size: 0.8rem;
+      color: var(--text2);
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .pricing-features li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+    .pricing-features li:first-child { border-top: 1px solid var(--border); }
+
+    .btn-waitlist-cta {
+      display: block;
+      text-align: center;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 11px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      text-decoration: none;
+    }
+    .btn-waitlist-cta:hover { opacity: 0.88; }
+    .btn-waitlist-cta.ghost {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text2);
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonial-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .testimonial-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+    .t-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 10px; }
+    .t-quote {
+      font-size: 0.88rem;
+      color: var(--text2);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 14px;
+    }
+    .t-author { display: flex; align-items: center; gap: 10px; }
+    .t-avatar {
+      width: 32px; height: 32px;
+      background: var(--blue-dim);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.8rem; color: var(--blue);
+      flex-shrink: 0;
+    }
+    .t-name  { font-size: 0.85rem; font-weight: 600; }
+    .t-role  { font-size: 0.75rem; color: var(--muted); }
+
+    /* ── FAQ ── */
+    .faq-list { display: flex; flex-direction: column; gap: 0; }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-item:first-child { border-top: 1px solid var(--border); }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: left;
+      padding: 18px 0;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .faq-q .faq-chevron {
+      flex-shrink: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      transition: transform 0.2s;
+    }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+    .faq-a {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.3s ease;
+    }
+    .faq-item.open .faq-a { max-height: 400px; }
+    .faq-a-inner {
+      font-size: 0.88rem;
+      color: var(--text2);
+      line-height: 1.75;
+      padding-bottom: 18px;
+    }
+
+    /* ── WAITLIST FORM CARD ── */
     .waitlist-card {
       background: var(--card);
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
       border-top: 3px solid var(--blue);
-      padding: 36px 32px;
+      border-radius: var(--radius);
+      padding: 32px 28px;
     }
 
     .waitlist-card-label {
@@ -184,28 +523,27 @@
       margin-bottom: 6px;
     }
     .waitlist-card-title {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
-      margin-bottom: 4px;
       letter-spacing: -0.02em;
+      margin-bottom: 4px;
     }
     .waitlist-card-sub {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      margin-bottom: 28px;
+      margin-bottom: 24px;
+      line-height: 1.55;
     }
 
-    .form-group { margin-bottom: 16px; }
-
+    .form-group { margin-bottom: 14px; }
     .form-label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--text2);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       letter-spacing: 0.01em;
     }
-
     .form-input {
       width: 100%;
       background: rgba(255,255,255,0.04);
@@ -213,8 +551,8 @@
       border-radius: var(--radius);
       color: var(--text);
       font-family: 'Inter', sans-serif;
-      font-size: 0.92rem;
-      padding: 10px 14px;
+      font-size: 0.88rem;
+      padding: 10px 13px;
       outline: none;
       transition: border-color 0.2s;
     }
@@ -224,7 +562,7 @@
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
     }
 
     .btn-submit {
@@ -234,96 +572,42 @@
       border: none;
       border-radius: var(--radius);
       font-family: 'Inter', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       padding: 13px;
       cursor: pointer;
-      margin-top: 8px;
+      margin-top: 6px;
       transition: opacity 0.2s;
     }
     .btn-submit:hover { opacity: 0.88; }
     .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .form-error {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #f87171;
-      margin-top: 10px;
+      margin-top: 8px;
       display: none;
     }
     .form-error.visible { display: block; }
 
     .waitlist-privacy {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--muted);
       text-align: center;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
-    /* ── SUCCESS ── */
-    .success-state {
-      display: none;
-      text-align: center;
-      padding: 16px 0;
-    }
+    /* ── SUCCESS STATE ── */
+    .success-state { display: none; text-align: center; padding: 12px 0; }
     .success-state.visible { display: block; }
-    .success-icon {
-      font-size: 2.5rem;
-      margin-bottom: 12px;
-    }
-    .success-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .success-sub {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    /* ── WHAT YOU GET STRIP ── */
-    .strip {
-      background: var(--bg2);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 48px 0;
-    }
-    .strip-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-align: center;
-      margin-bottom: 32px;
-    }
-    .strip-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-    .strip-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--blue);
-      padding: 20px 22px;
-      border-radius: var(--radius);
-    }
-    .strip-item-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .strip-item-body {
-      font-size: 0.8rem;
-      color: var(--muted);
-      line-height: 1.6;
-    }
+    .success-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .success-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+    .success-sub { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
 
     /* ── FOOTER ── */
     footer {
-      padding: 40px 0;
       border-top: 1px solid var(--border);
+      padding: 36px 0;
     }
     .footer-inner {
       display: flex;
@@ -332,27 +616,35 @@
       flex-wrap: wrap;
       gap: 16px;
     }
-    .footer-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
+    .footer-left { display: flex; align-items: center; gap: 12px; font-size: 0.82rem; color: var(--muted); }
     .footer-right { font-size: 0.82rem; color: var(--muted); }
     .footer-right a { color: var(--blue); }
 
     /* ── RESPONSIVE ── */
-    @media (max-width: 768px) {
+    @media (max-width: 900px) {
       nav { padding: 0 20px; }
-      .hero-inner {
+
+      .page-body {
         grid-template-columns: 1fr;
-        gap: 40px;
-        padding: 60px 0 40px;
+        padding-left: 20px;
+        padding-right: 20px;
       }
+
+      .content-col { padding-right: 0; padding-bottom: 0; }
+
+      .form-col {
+        position: relative;
+        top: auto;
+        order: -1;
+        padding-top: 24px;
+        padding-bottom: 32px;
+      }
+
+      .for-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .instructor-inner { grid-template-columns: 1fr; }
+      .instructor-photo { width: 120px; height: 120px; }
       .form-row { grid-template-columns: 1fr; }
-      .strip-grid { grid-template-columns: 1fr; }
-      .footer-inner { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
@@ -371,130 +663,442 @@
     </div>
   </nav>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-inner">
+  <!-- TWO-COLUMN STICKY LAYOUT -->
+  <div class="page-body">
 
-        <!-- LEFT: Copy -->
-        <div class="hero-left">
-          <div class="hero-tags">
-            <span class="pill pill-gold">⚡ Next Cohort Opening Soon</span>
-            <span class="pill pill-blue">🇮🇳 Built for India</span>
-            <span class="pill pill-green">✦ Live Cohort Course</span>
+    <!-- LEFT: all content -->
+    <div class="content-col">
+
+      <!-- HERO -->
+      <section class="hero" id="hero">
+        <div class="hero-tags">
+          <span class="pill pill-gold">⚡ Next Cohort Opening Soon</span>
+          <span class="pill pill-blue">🇮🇳 Built for India</span>
+          <span class="pill pill-green">✦ Live Cohort Course</span>
+        </div>
+        <h1 class="hero-title">
+          AI-Powered Marketer:<br />
+          The Complete <span class="accent">Playbook</span><br />
+          for the AI Era.
+        </h1>
+        <p class="hero-sub">
+          The first practical <strong>live</strong> course that teaches you not just what AI tools exist — but how to use them to think, strategise, and execute like a senior marketer. Cohort-based. Taught live.
+        </p>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">350+</div>
+            <div class="hero-stat-label">Students trained</div>
           </div>
-          <h1 class="hero-title">
-            The AI-Powered<br />
-            Marketer <span class="accent">Waitlist</span>
-          </h1>
-          <p class="hero-sub">
-            The live cohort course that teaches you not just what AI tools exist — but how to use them to think, strategise, and execute like a senior marketer.<br /><br />
-            The current cohort is live. Join the waitlist and be first when the next one opens.
-          </p>
-          <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">6+</div>
+            <div class="hero-stat-label">Years mentoring</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">6</div>
+            <div class="hero-stat-label">Live modules</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">Live</div>
+            <div class="hero-stat-label">Cohort sessions</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CURRICULUM -->
+      <section class="section" id="curriculum">
+        <span class="section-label">The Curriculum</span>
+        <h2>6 live modules. Every one built around output, not theory.</h2>
+        <p class="section-intro">Each session ends with something you can use, show, or deploy immediately. You learn with a cohort — not alone, not asynchronously.</p>
+
+        <div class="module-list">
+          <div class="module-card">
+            <div class="module-num">01</div>
             <div>
-              <div class="hero-stat-num">350+</div>
-              <div class="hero-stat-label">Students trained</div>
+              <div class="module-title">The AI Marketing Stack (Foundation)</div>
+              <div class="module-body">What AI actually does in a marketing context. AI as a tool vs. AI as a system. The core stack: content, data, automation, personalisation. Why most marketers use AI wrong.</div>
+              <div class="module-tags">
+                <span class="pill pill-muted">Foundation</span>
+                <span class="pill pill-muted">Mental Models</span>
+                <span class="pill pill-muted">AI Stack</span>
+              </div>
             </div>
+          </div>
+
+          <div class="module-card">
+            <div class="module-num">02</div>
             <div>
-              <div class="hero-stat-num">6+</div>
-              <div class="hero-stat-label">Years mentoring</div>
+              <div class="module-title">Prompt Engineering for Marketers</div>
+              <div class="module-body">Not a developer's guide — a marketer's guide. Writing prompts that produce briefs, copy, campaign ideas, competitor analysis, and persona research. Live examples across ChatGPT, Claude, and Gemini.</div>
+              <div class="module-tags">
+                <span class="pill pill-muted">Prompting</span>
+                <span class="pill pill-muted">ChatGPT</span>
+                <span class="pill pill-muted">Claude</span>
+              </div>
             </div>
+          </div>
+
+          <div class="module-card">
+            <div class="module-num">03</div>
             <div>
-              <div class="hero-stat-num">6</div>
-              <div class="hero-stat-label">Live modules</div>
+              <div class="module-title">AI-Powered Content & SEO</div>
+              <div class="module-body">Build a content engine using AI. Keyword clustering, content calendars, first drafts, repurposing frameworks. What to keep human, what to automate. LinkedIn, Instagram, email.</div>
+              <div class="module-tags">
+                <span class="pill pill-muted">Content Engine</span>
+                <span class="pill pill-muted">SEO</span>
+                <span class="pill pill-muted">LinkedIn</span>
+              </div>
             </div>
+          </div>
+
+          <div class="module-card">
+            <div class="module-num">04</div>
             <div>
-              <div class="hero-stat-num">Live</div>
-              <div class="hero-stat-label">Cohort sessions</div>
+              <div class="module-title">AI in Campaign Strategy & Demand Generation</div>
+              <div class="module-body">AI for audience segmentation, message testing, funnel mapping, and campaign briefing. Connecting AI output to real business outcomes — leads, pipeline, revenue language.</div>
+              <div class="module-tags">
+                <span class="pill pill-muted">Campaigns</span>
+                <span class="pill pill-muted">Demand Gen</span>
+                <span class="pill pill-muted">GTM</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="module-card">
+            <div class="module-num">05</div>
+            <div>
+              <div class="module-title">AI-Powered Analytics & Reporting</div>
+              <div class="module-body">Making sense of data without being a data analyst. Using AI to interpret dashboards, generate insights, write performance narratives, and brief leadership. GA4, Looker Studio.</div>
+              <div class="module-tags">
+                <span class="pill pill-muted">Analytics</span>
+                <span class="pill pill-muted">GA4</span>
+                <span class="pill pill-muted">Reporting</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="module-card">
+            <div class="module-num">06</div>
+            <div>
+              <div class="module-title">Building Your AI-Augmented Marketing Career</div>
+              <div class="module-body">How to position as an AI-powered marketer in interviews and on LinkedIn. Personal brand in the AI era. What hiring managers actually want to see. Portfolio projects you'll build from this course.</div>
+              <div class="module-tags">
+                <span class="pill pill-muted">Career</span>
+                <span class="pill pill-muted">LinkedIn</span>
+                <span class="pill pill-muted">Portfolio</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="module-card bonus">
+            <div class="module-num">★</div>
+            <div>
+              <div class="module-title">Bonus: AI Prompt Pack + 90-Day Learning Roadmap</div>
+              <div class="module-body">Downloadable pack of 30 reusable marketing prompts across all modules, plus a 90-day personal learning roadmap template to keep momentum going after the cohort ends.</div>
+              <div class="module-tags">
+                <span class="pill pill-gold">Included</span>
+              </div>
             </div>
           </div>
         </div>
+      </section>
 
-        <!-- RIGHT: Waitlist Form -->
-        <div class="waitlist-card">
-          <div id="form-view">
-            <div class="waitlist-card-label">Reserve your spot</div>
-            <div class="waitlist-card-title">Join the Waitlist</div>
-            <div class="waitlist-card-sub">We'll notify you the moment the next cohort opens — with early bird access.</div>
+      <!-- WHO IT'S FOR -->
+      <section class="section" id="for-who">
+        <span class="section-label">Who This Is For</span>
+        <h2>Built for the marketer who's serious about the next 5 years.</h2>
 
-            <form id="waitlist-form" onsubmit="submitWaitlist(event)" novalidate>
-              <div class="form-group">
-                <label class="form-label">Full Name *</label>
-                <input class="form-input" type="text" id="f-name" placeholder="Your full name" required />
-              </div>
-              <div class="form-group">
-                <label class="form-label">Email Address *</label>
-                <input class="form-input" type="email" id="f-email" placeholder="you@example.com" required />
-              </div>
-              <div class="form-group">
-                <label class="form-label">WhatsApp Number *</label>
-                <input class="form-input" type="tel" id="f-whatsapp"
-                  placeholder="+91XXXXXXXXXX" required
-                  oninput="formatPhone(this)" />
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label">Occupation *</label>
-                  <select class="form-input" id="f-occupation" required>
-                    <option value="">Select</option>
-                    <option>Student</option>
-                    <option>Professional</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Years of Experience *</label>
-                  <select class="form-input" id="f-experience" required>
-                    <option value="">Select</option>
-                    <option>Less than 1 year</option>
-                    <option>1–2 years</option>
-                    <option>3–5 years</option>
-                    <option>5+ years</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="form-error" id="form-error"></div>
-              <button class="btn-submit" type="submit" id="submit-btn">Join the Waitlist →</button>
-            </form>
-            <p class="waitlist-privacy">No spam. You'll only hear from us when the cohort opens.</p>
+        <div class="for-grid">
+          <div class="for-card yes">
+            <div class="for-card-title">This course is for you if</div>
+            <div class="for-item"><span class="for-arrow">→</span><span>You're an MBA or Masters student in Marketing or Communications</span></div>
+            <div class="for-item"><span class="for-arrow">→</span><span>You're an early-career marketer with under 2 years of experience</span></div>
+            <div class="for-item"><span class="for-arrow">→</span><span>You want to use AI strategically, not just as a writing shortcut</span></div>
+            <div class="for-item"><span class="for-arrow">→</span><span>You need to stand out in a hiring market saturated with "I use AI" claims</span></div>
+            <div class="for-item"><span class="for-arrow">→</span><span>You're in India — or part of the UK/UAE diaspora — and want India-context relevance</span></div>
+            <div class="for-item"><span class="for-arrow">→</span><span>You want to learn live — with a real instructor and cohort, not alone</span></div>
           </div>
 
-          <!-- Success state -->
-          <div class="success-state" id="success-view">
-            <div class="success-icon">✅</div>
-            <div class="success-title">You're on the list!</div>
-            <p class="success-sub">
-              We'll reach out on WhatsApp and email as soon as the next cohort opens — with early bird pricing before it goes public.<br /><br />
-              Questions? WhatsApp us directly at <a href="https://wa.me/919833585378" style="color:var(--blue)">+91 98335 85378</a>.
+          <div class="for-card no">
+            <div class="for-card-title">This is not for you if</div>
+            <div class="for-item"><span class="for-arrow">—</span><span>You're looking for a deep dive into AI engineering or Python</span></div>
+            <div class="for-item"><span class="for-arrow">—</span><span>You already have 5+ years in senior marketing and use AI systems daily</span></div>
+            <div class="for-item"><span class="for-arrow">—</span><span>You want another overview course that lists tools without showing you how to use them</span></div>
+            <div class="for-item"><span class="for-arrow">—</span><span>You're not willing to do the work — there are projects and templates to complete</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INSTRUCTOR -->
+      <section class="section" id="instructor">
+        <span class="section-label">Mohammad H. Rahman</span>
+        <h2 style="margin-bottom:28px;">Your Instructor</h2>
+
+        <div class="instructor-inner">
+          <img src="photo.jpg" alt="Mohammad H. Rahman" class="instructor-photo"
+            onerror="this.style.display='none'" />
+          <div>
+            <div class="instructor-name">Mohammad H. Rahman</div>
+            <div class="instructor-role">Industry Mentor · AI & Digital Marketing · Bengaluru, India</div>
+            <p class="instructor-bio">
+              Not a content creator who discovered AI in 2023. Not a theorist repurposing someone else's framework. Mohammad H. Rahman has spent 6+ years as an industry mentor at premier institutions — Monash Business School, UpGrad, and LearnTube — standing in front of real cohorts and teaching marketing that works.<br /><br />
+              He has trained 350+ students, watched exactly where the gaps are, and built this course to close them. The AI tools have changed. The fundamentals haven't. This is taught live — not recorded, not asynchronous.
             </p>
+            <div class="instructor-stats">
+              <div>
+                <div class="hero-stat-num">350+</div>
+                <div class="hero-stat-label">Students trained across live cohorts</div>
+              </div>
+              <div>
+                <div class="hero-stat-num">6</div>
+                <div class="hero-stat-label">Live modules — real time, not pre-recorded</div>
+              </div>
+              <div>
+                <div class="hero-stat-num">MBA</div>
+                <div class="hero-stat-label">Marketing & Strategy, Univ. of Sheffield</div>
+              </div>
+              <div>
+                <div class="hero-stat-num">6+</div>
+                <div class="hero-stat-label">Years as industry mentor at Monash Business School</div>
+              </div>
+            </div>
           </div>
         </div>
+      </section>
 
-      </div>
-    </div>
-  </section>
+      <!-- PRICING -->
+      <section class="section" id="pricing">
+        <span class="section-label">Pricing</span>
+        <h2>Get in early. The price goes up as the cohort fills.</h2>
+        <p class="section-intro">Join the waitlist to lock in early bird pricing before it opens to the public.</p>
 
-  <!-- WHAT YOU'RE WAITING FOR -->
-  <section class="strip">
-    <div class="container">
-      <div class="strip-label">What you get when the cohort opens</div>
-      <div class="strip-grid">
-        <div class="strip-item">
-          <div class="strip-item-title">6 Live Modules</div>
-          <div class="strip-item-body">Not recorded. Not self-paced. Live sessions with Mohammad H. Rahman and real-time Q&amp;A after every module.</div>
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <div class="pricing-tier-label">Early Bird</div>
+            <div class="pricing-price"><small>₹</small>1,499</div>
+            <div class="pricing-strike">₹2,999 after launch</div>
+            <div class="pricing-desc">Limited window. Full course access — same as Standard, at a lower price.</div>
+            <ul class="pricing-features">
+              <li>All 6 live modules with Mohammad H. Rahman</li>
+              <li>Live Q&amp;A at the end of each session</li>
+              <li>AI Prompt Pack (30 reusable prompts)</li>
+              <li>90-Day Learning Roadmap template</li>
+              <li>GTM brief template</li>
+              <li>Session recordings (post-cohort access)</li>
+            </ul>
+            <a href="#waitlist-form" class="btn-waitlist-cta ghost">Join Waitlist →</a>
+          </div>
+
+          <div class="pricing-card featured">
+            <div class="pricing-badge">Most Popular</div>
+            <div class="pricing-tier-label">Standard Enrolment</div>
+            <div class="pricing-price"><small>₹</small>1,999</div>
+            <div class="pricing-strike">₹2,999 at full price</div>
+            <div class="pricing-desc">After early bird closes. Identical access — enrol whenever you're ready.</div>
+            <ul class="pricing-features">
+              <li>All 6 live modules with Mohammad H. Rahman</li>
+              <li>Live Q&amp;A at the end of each session</li>
+              <li>AI Prompt Pack (30 reusable prompts)</li>
+              <li>90-Day Learning Roadmap template</li>
+              <li>GTM brief template</li>
+              <li>Session recordings (post-cohort access)</li>
+            </ul>
+            <a href="#waitlist-form" class="btn-waitlist-cta">Join Waitlist →</a>
+          </div>
+
+          <div class="pricing-card">
+            <div class="pricing-tier-label">Full Cohort Experience</div>
+            <div class="pricing-price"><small>₹</small>4,999</div>
+            <div class="pricing-strike">&nbsp;</div>
+            <div class="pricing-desc">Everything in Standard, plus a real peer cohort, direct mentorship, and work that follows you out the door.</div>
+            <ul class="pricing-features">
+              <li>Everything in Standard Enrolment</li>
+              <li>Dedicated peer cohort group with fellow marketing professionals</li>
+              <li>Direct WhatsApp access to Mohammad H. Rahman and the H²AI team</li>
+              <li>Capstone industry project with personalised written review</li>
+              <li>LinkedIn profile audit and optimisation session</li>
+              <li>Opportunity to join H²AI as intern or team member</li>
+            </ul>
+            <a href="#waitlist-form" class="btn-waitlist-cta ghost">Join Waitlist →</a>
+          </div>
         </div>
-        <div class="strip-item">
-          <div class="strip-item-title">Practical AI Playbook</div>
-          <div class="strip-item-body">30 reusable AI prompts, a 90-day learning roadmap, and a GTM brief template — tools you use on the job from day one.</div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section class="section" id="testimonials">
+        <span class="section-label">Early Feedback</span>
+        <h2>What students from UpGrad & LearnTube say.</h2>
+
+        <div class="testimonial-grid" style="margin-top:24px;">
+          <div class="testimonial-card">
+            <div class="t-stars">★★★★★</div>
+            <div class="t-quote">"Finally a course that doesn't just say 'use ChatGPT for everything.' The module on prompt engineering alone changed how I approach every brief."</div>
+            <div class="t-author">
+              <div class="t-avatar">P</div>
+              <div>
+                <div class="t-name">Priya M.</div>
+                <div class="t-role">MBA Marketing, Mumbai</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="t-stars">★★★★★</div>
+            <div class="t-quote">"I used the GTM brief template in my actual internship. My manager asked who taught me to think like that. This course."</div>
+            <div class="t-author">
+              <div class="t-avatar">R</div>
+              <div>
+                <div class="t-name">Rahul S.</div>
+                <div class="t-role">Digital Marketing Executive, Bangalore</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="t-stars">★★★★★</div>
+            <div class="t-quote">"The content engine module gave me a 90-day calendar I actually shipped. Not a template — a real plan, built in AI, tuned to my brand."</div>
+            <div class="t-author">
+              <div class="t-avatar">A</div>
+              <div>
+                <div class="t-name">Ananya K.</div>
+                <div class="t-role">Content Marketer, Delhi</div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="strip-item">
-          <div class="strip-item-title">Early Bird Access</div>
-          <div class="strip-item-body">Waitlist members get notified first and locked in at the lowest price before the cohort opens to the public.</div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" id="faq">
+        <span class="section-label">FAQs</span>
+        <h2 style="margin-bottom:28px;">Common questions.</h2>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              Do I need a technical background?
+              <span class="faq-chevron">▾</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">No. This course is built for marketers, not engineers. You don't need to know how to code, and no prior AI experience is required. If you know how to use Google Docs and a browser, you have everything you need to start.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              Is this a live course or pre-recorded?
+              <span class="faq-chevron">▾</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">100% live. Every module is taught in real time by Mohammad H. Rahman. There are no pre-recorded videos you watch alone. Sessions include live Q&amp;A, and recordings are made available after each session so you can revisit them.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              How long does the cohort run?
+              <span class="faq-chevron">▾</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">The cohort runs across 6 live modules delivered over approximately 4–6 weeks, depending on the cohort schedule. Exact session dates and timings are shared with enrolled students before the cohort begins.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              What AI tools do I need? Are they paid?
+              <span class="faq-chevron">▾</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">All tools used in this course have free tiers — ChatGPT (free), Claude (free), Gemini (free), Google Analytics 4 (free), Canva (free). You do not need to purchase any paid AI subscription to participate or complete the projects.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              I'm already working in marketing. Is this too basic?
+              <span class="faq-chevron">▾</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">If you have under 2 years of experience or have never used AI systematically in a marketing workflow, this course will meaningfully upgrade how you work. If you're already using AI pipelines and automation at a senior level daily, this may not be the right fit — and we'd rather tell you that upfront.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              Is there a refund policy?
+              <span class="faq-chevron">▾</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">Yes. If you request a refund before the second live session, you'll receive a full refund, no questions asked. After the second session, we're unable to offer refunds as a significant portion of the course content and community access has been delivered.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /content-col -->
+
+    <!-- RIGHT: sticky waitlist form -->
+    <div class="form-col" id="waitlist-form">
+      <div class="waitlist-card">
+        <div id="form-view">
+          <div class="waitlist-card-label">Reserve your spot</div>
+          <div class="waitlist-card-title">Join the Waitlist</div>
+          <div class="waitlist-card-sub">Be first when the next cohort opens — with early bird pricing before it goes public.</div>
+
+          <form id="wl-form" onsubmit="submitWaitlist(event)" novalidate>
+            <div class="form-group">
+              <label class="form-label">Full Name *</label>
+              <input class="form-input" type="text" id="f-name" placeholder="Your full name" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address *</label>
+              <input class="form-input" type="email" id="f-email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">WhatsApp Number *</label>
+              <input class="form-input" type="tel" id="f-whatsapp"
+                placeholder="+91XXXXXXXXXX" required
+                oninput="formatPhone(this)" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Occupation *</label>
+                <select class="form-input" id="f-occupation" required>
+                  <option value="">Select</option>
+                  <option>Student</option>
+                  <option>Professional</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Experience *</label>
+                <select class="form-input" id="f-experience" required>
+                  <option value="">Select</option>
+                  <option>Less than 1 year</option>
+                  <option>1–2 years</option>
+                  <option>3–5 years</option>
+                  <option>5+ years</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-error" id="form-error"></div>
+            <button class="btn-submit" type="submit" id="submit-btn">Join the Waitlist →</button>
+          </form>
+          <p class="waitlist-privacy">No spam. Notified only when the cohort opens.</p>
+        </div>
+
+        <div class="success-state" id="success-view">
+          <div class="success-icon">✅</div>
+          <div class="success-title">You're on the list!</div>
+          <p class="success-sub">
+            We'll reach out on WhatsApp and email the moment the next cohort opens — with early bird pricing before it goes public.<br /><br />
+            Questions? <a href="https://wa.me/919833585378" style="color:var(--blue)">WhatsApp us →</a>
+          </p>
         </div>
       </div>
-    </div>
-  </section>
+    </div><!-- /form-col -->
+
+  </div><!-- /page-body -->
 
   <!-- FOOTER -->
   <footer>
@@ -526,10 +1130,15 @@
       el.value = v;
     }
 
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      item.classList.toggle('open');
+    }
+
     async function submitWaitlist(e) {
       e.preventDefault();
-      const btn     = document.getElementById('submit-btn');
-      const errEl   = document.getElementById('form-error');
+      const btn   = document.getElementById('submit-btn');
+      const errEl = document.getElementById('form-error');
       errEl.classList.remove('visible');
 
       const name       = document.getElementById('f-name').value.trim();
@@ -544,7 +1153,7 @@
         return;
       }
       if (!/^\+91\d{10}$/.test(whatsapp)) {
-        errEl.textContent = 'WhatsApp number must be in +91XXXXXXXXXX format (no spaces).';
+        errEl.textContent = 'WhatsApp must be in +91XXXXXXXXXX format (no spaces).';
         errEl.classList.add('visible');
         return;
       }
@@ -553,8 +1162,8 @@
       btn.textContent = 'Saving your spot…';
 
       const { error } = await sb.from('waitlist').insert([{
-        id:              crypto.randomUUID(),
-        full_name:       name,
+        id:               crypto.randomUUID(),
+        full_name:        name,
         email,
         whatsapp,
         occupation,
