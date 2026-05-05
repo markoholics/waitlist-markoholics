@@ -597,12 +597,12 @@
       margin-top: 10px;
     }
 
-    /* ── SUCCESS STATE ── */
-    .success-state { display: none; text-align: center; padding: 12px 0; }
-    .success-state.visible { display: block; }
-    .success-icon { font-size: 2.5rem; margin-bottom: 12px; }
-    .success-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
-    .success-sub { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+    /* ── INTERIM / SUCCESS STATES ── */
+    .card-state { display: none; text-align: center; padding: 12px 0; }
+    .card-state.visible { display: block; }
+    .state-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .state-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+    .state-sub { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
 
     /* ── FOOTER ── */
     footer {
@@ -1087,12 +1087,33 @@
           <p class="waitlist-privacy">No spam. Notified only when the cohort opens.</p>
         </div>
 
-        <div class="success-state" id="success-view">
-          <div class="success-icon">✅</div>
-          <div class="success-title">You're on the list!</div>
-          <p class="success-sub">
-            We'll reach out on WhatsApp and email the moment the next cohort opens — with early bird pricing before it goes public.<br /><br />
+        <!-- Shown after submit: awaiting email verification -->
+        <div class="card-state" id="check-email-view">
+          <div class="state-icon">📬</div>
+          <div class="state-title">Check your inbox</div>
+          <p class="state-sub">
+            We've sent a verification link to <strong id="submitted-email" style="color:var(--text2);"></strong>.<br /><br />
+            Click the link in that email to confirm your spot. Check your spam folder if you don't see it within a minute.
+          </p>
+        </div>
+
+        <!-- Shown after email verified (?verify=success) -->
+        <div class="card-state" id="verified-view">
+          <div class="state-icon">✅</div>
+          <div class="state-title">You're on the list!</div>
+          <p class="state-sub">
+            Your email is confirmed. We'll reach out the moment cohort sign-up opens — with early bird pricing before it goes public.<br /><br />
             Questions? <a href="https://wa.me/919833585378" style="color:var(--blue)">WhatsApp us →</a>
+          </p>
+        </div>
+
+        <!-- Shown on bad/expired token (?verify=error) -->
+        <div class="card-state" id="error-view">
+          <div class="state-icon">⚠️</div>
+          <div class="state-title">Link expired or invalid</div>
+          <p class="state-sub">
+            This verification link has already been used or has expired.<br /><br />
+            If you haven't verified yet, <a href="/" style="color:var(--blue)">sign up again</a> or <a href="https://wa.me/919833585378" style="color:var(--blue)">WhatsApp us</a>.
           </p>
         </div>
       </div>
@@ -1124,15 +1145,39 @@
     const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhsZmJsdmd0c3F5a3lybmR1eXZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ1NDY3MTgsImV4cCI6MjA5MDEyMjcxOH0.GfxMZ0tmMG1LL_A141ATBhmMVQdPl4EJvCmh7g-21mo';
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
 
+    // ── On page load: check for ?verify= param from email link redirect ──
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const verify = params.get('verify');
+      if (verify === 'success') {
+        showState('verified-view');
+        window.history.replaceState({}, '', '/');
+      } else if (verify === 'error') {
+        showState('error-view');
+        window.history.replaceState({}, '', '/');
+      }
+    })();
+
+    function showState(id) {
+      document.getElementById('form-view').style.display = 'none';
+      ['check-email-view', 'verified-view', 'error-view'].forEach(s => {
+        document.getElementById(s).classList.remove('visible');
+      });
+      document.getElementById(id).classList.add('visible');
+    }
+
     function formatPhone(el) {
       let v = el.value.replace(/\s/g, '');
       if (v && !v.startsWith('+')) v = '+91' + v.replace(/^\+?91?/, '');
       el.value = v;
     }
 
+    function isValidEmail(email) {
+      return /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/.test(email);
+    }
+
     function toggleFaq(btn) {
-      const item = btn.closest('.faq-item');
-      item.classList.toggle('open');
+      btn.closest('.faq-item').classList.toggle('open');
     }
 
     async function submitWaitlist(e) {
@@ -1142,13 +1187,18 @@
       errEl.classList.remove('visible');
 
       const name       = document.getElementById('f-name').value.trim();
-      const email      = document.getElementById('f-email').value.trim();
+      const email      = document.getElementById('f-email').value.trim().toLowerCase();
       const whatsapp   = document.getElementById('f-whatsapp').value.trim();
       const occupation = document.getElementById('f-occupation').value;
       const experience = document.getElementById('f-experience').value;
 
       if (!name || !email || !whatsapp || !occupation || !experience) {
         errEl.textContent = 'Please fill in all fields.';
+        errEl.classList.add('visible');
+        return;
+      }
+      if (!isValidEmail(email)) {
+        errEl.textContent = 'Please enter a valid email address (e.g. you@example.com).';
         errEl.classList.add('visible');
         return;
       }
@@ -1161,8 +1211,11 @@
       btn.disabled = true;
       btn.textContent = 'Saving your spot…';
 
-      const { error } = await sb.from('waitlist').insert([{
-        id:               crypto.randomUUID(),
+      const waitlist_id = crypto.randomUUID();
+
+      // Step 1: Insert into Supabase
+      const { error: dbErr } = await sb.from('waitlist').insert([{
+        id:               waitlist_id,
         full_name:        name,
         email,
         whatsapp,
@@ -1170,8 +1223,8 @@
         years_experience: experience,
       }]);
 
-      if (error) {
-        console.error(error);
+      if (dbErr) {
+        console.error(dbErr);
         errEl.textContent = 'Something went wrong. Please try again or WhatsApp us directly.';
         errEl.classList.add('visible');
         btn.disabled = false;
@@ -1179,8 +1232,23 @@
         return;
       }
 
-      document.getElementById('form-view').style.display = 'none';
-      document.getElementById('success-view').classList.add('visible');
+      // Step 2: Send verification email via API
+      btn.textContent = 'Sending verification email…';
+      try {
+        const res = await fetch('/api/send-verification', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ waitlist_id, email, full_name: name }),
+        });
+        if (!res.ok) throw new Error('email send failed');
+      } catch (err) {
+        console.error(err);
+        // DB insert succeeded — still show check-email screen; email may retry
+      }
+
+      // Step 3: Show "check your inbox" state
+      document.getElementById('submitted-email').textContent = email;
+      showState('check-email-view');
     }
   </script>
 </body>
